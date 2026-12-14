@@ -31,11 +31,12 @@ $('#vsearch').oninput=e=>{const q=e.target.value.trim().toLowerCase();let n=0;
 // ---- exercises
 const score={ok:0,done:0,total:0};
 function upd(){$('#score').textContent=score.ok+' / '+score.done;$('#done').textContent=score.done;$('#total').textContent=score.total}
-function mcq(id,arr){score.total+=arr.length;$('#'+id).innerHTML=arr.map((x,i)=>`<div class="q" data-a="${x.a}"><p class="qt tr"><span class="n">${i+1}.</span>${esc(x.q)}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}" aria-pressed="false">${esc(o)}</button>`).join('')}</div><div class="act"><button type="button" class="pri show">Показать ответ</button></div><div class="exp tr"><span class="verdict"></span> ${x.ex}</div></div>`).join('')}
+const ST='<span class="st" aria-live="polite"></span>';
+function mcq(id,arr){score.total+=arr.length;$('#'+id).innerHTML=arr.map((x,i)=>`<div class="q mc" data-a="${x.a}"><p class="qt tr"><span class="n">${i+1}.</span>${esc(x.q)}</p><div class="opts">${x.o.map((o,j)=>`<button type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="act"><button type="button" class="show">Показать ответ</button>${ST}</div><div class="exp tr">${x.ex}</div></div>`).join('')}
 function gaps(id,arr){score.total+=arr.length;$('#'+id).innerHTML=arr.map((x,i)=>{const m=x.s.match(/([A-Za-z]*)___/);const pre=m?m[1]:'';
  const html=esc(x.s).replace(/([A-Za-z]*)___/,`<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${pre?pre+'…':'…'}" aria-label="Пропуск ${i+1}" data-pre="${pre}">`);
- return `<div class="q gap" data-ans="${esc(x.a.join('|'))}"><p class="qt tr"><span class="n">${i+1}.</span>${html}</p><div class="act"><button type="button" class="pri show">Показать ответ</button></div><div class="exp tr"><span class="verdict"></span> Answer: <b>${esc(x.a[0])}</b>. ${x.ex}</div></div>`}).join('')}
-function rws(id,arr){$('#'+id).innerHTML=arr.map((x,i)=>`<div class="q rw"><p class="qt tr"><span class="n">${i+1}.</span>${esc(x.q)}</p><textarea aria-label="Твой вариант ${i+1}" placeholder="Напиши свой вариант…"></textarea><div class="act"><button type="button" class="pri show">Показать ответ</button></div><div class="exp tr">Model: <b>${esc(x.a)}</b><br>${esc(x.ex)}</div></div>`).join('')}
+ return `<div class="q gap" data-ans="${esc(x.a.join('|'))}"><p class="qt tr"><span class="n">${i+1}.</span>${html}</p><div class="act"><button type="button" class="show">Показать ответ</button>${ST}</div><div class="exp tr">Ответ: <b>${esc(x.a[0])}</b>. ${x.ex}</div></div>`}).join('')}
+function rws(id,arr){$('#'+id).innerHTML=arr.map((x,i)=>`<div class="q rw" data-ans="${esc(x.a.join('|'))}"><p class="qt tr"><span class="n">${i+1}.</span>${esc(x.q)}</p><textarea aria-label="Твой вариант ${i+1}" placeholder="Напиши свой вариант и нажми «Проверить»…"></textarea><div class="act"><button type="button" class="pri chk">Проверить</button><button type="button" class="show">Показать ответ</button>${ST}</div><div class="exp tr">Образец: <b>${esc(x.a[0])}</b><br>${esc(x.ex)}</div></div>`).join('')}
 gaps('vx1',VX1);gaps('vx2',VX2);mcq('vx3',VX3);
 $('#th-emph').innerHTML=TH_EMPH;mcq('ex-emph',EX_EMPH);rws('rw-emph',RW_EMPH);
 $('#th-adv').innerHTML=TH_ADV;mcq('ex-adv',EX_ADV);
@@ -56,25 +57,39 @@ $('#pr-model').innerHTML=PROP_MODEL;$('#pr-notes').innerHTML=PROP_NOTES.map(n=>`
 mcq('ex-pr',EX_PROP);
 upd();
 
-// ---- interactions
+// ---- interactions: auto-check
 const norm=s=>s.trim().toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ');
-function reveal(q){if(q.dataset.r)return;q.dataset.r=1;const v=q.querySelector('.verdict');
- if(q.dataset.a!==undefined){const a=+q.dataset.a,bs=q.querySelectorAll('.opts button');const sel=q.querySelector('.opts button[aria-pressed=true]');
-  bs[a].classList.add('ok');let ok=false;if(sel){ok=+sel.dataset.j===a;if(!ok)sel.classList.add('bad')}
-  score.done++;if(ok)score.ok++;v.textContent=sel?(ok?'Верно!':'Неверно.'):'Ответ:';v.className='verdict '+(sel?(ok?'ok':'bad'):'');upd()}
- else if(q.dataset.ans){const inp=q.querySelector('input'),pre=inp.dataset.pre.toLowerCase(),val=norm(inp.value);const ans=q.dataset.ans.split('|');
-  const ok=!!val&&ans.some(a=>val===a||pre+val===a||(pre&&val===a.slice(pre.length)));inp.classList.add(ok?'ok':'bad');
-  score.done++;if(ok)score.ok++;v.textContent=val?(ok?'Верно!':'Неверно.'):'';v.className='verdict '+(ok?'ok':'bad');upd()}
- q.querySelector('.exp').classList.add('on');const b=q.querySelector('.show');if(b){b.textContent='Ответ показан';b.disabled=true}}
+const normS=s=>norm(s).replace(/\bit is\b/g,"it's").replace(/\bi am\b/g,"i'm").replace(/[.,!?;:–—-]/g,' ').replace(/\s+/g,' ').trim();
+function status(q,ok,msg){const s=q.querySelector('.st');s.textContent=msg;s.className='st '+(ok?'ok':'bad')}
+function count(q,ok){if(q.dataset.c)return;q.dataset.c=1;score.done++;if(ok)score.ok++;upd()}
+function pick(o){const q=o.closest('.q');if(q.dataset.solved)return;const ok=+o.dataset.j===+q.dataset.a;count(q,ok);
+ if(ok){o.classList.add('ok');q.dataset.solved=1;status(q,true,'Верно!');q.querySelector('.exp').classList.add('on')}
+ else{o.classList.add('bad');o.disabled=true;status(q,false,'Неверно – попробуй другой вариант')}}
+function gapCheck(q,final){if(q.dataset.solved)return;const inp=q.querySelector('input'),pre=inp.dataset.pre.toLowerCase(),val=norm(inp.value);
+ if(!val){inp.classList.remove('ok','bad');status(q,true,'');return}
+ const ok=q.dataset.ans.split('|').some(a=>val===a||pre+val===a||(pre&&val===a.slice(pre.length)));
+ if(ok){count(q,true);inp.classList.remove('bad');inp.classList.add('ok');q.dataset.solved=1;status(q,true,'Верно!');q.querySelector('.exp').classList.add('on')}
+ else if(final){count(q,false);inp.classList.add('bad');status(q,false,'Неверно – попробуй ещё')}
+ else{inp.classList.remove('bad')}}
+function rwCheck(q){const ta=q.querySelector('textarea'),v=normS(ta.value);if(!v){status(q,false,'Сначала напиши ответ');return}
+ const ok=q.dataset.ans.split('|').some(a=>normS(a)===v);ta.style.borderColor=ok?'var(--ok)':'var(--bad)';
+ status(q,ok,ok?'Верно!':'Не совпадает с образцом – проверь порядок слов или открой ответ');if(ok)q.querySelector('.exp').classList.add('on')}
+function reveal(q){q.querySelector('.exp').classList.add('on');
+ if(q.classList.contains('mc')){const c=q.querySelectorAll('.opts button')[+q.dataset.a];c.classList.add('ok');if(!q.dataset.solved){count(q,false);status(q,false,'Правильный ответ подсвечен')}q.dataset.solved=1}
+ else if(q.classList.contains('gap')&&!q.dataset.solved){const inp=q.querySelector('input');count(q,false);if(norm(inp.value))inp.classList.add('bad');q.dataset.solved=1;status(q,false,'')}
+ const b=q.querySelector('.show');b.textContent='Ответ показан';b.disabled=true}
 document.addEventListener('click',e=>{const t=e.target;
- const o=t.closest('.opts button');if(o){const q=o.closest('.q');if(q.dataset.r)return;q.querySelectorAll('.opts button').forEach(b=>b.setAttribute('aria-pressed',b===o));return}
+ const o=t.closest('.opts button');if(o){pick(o);return}
  if(t.closest('.show')){reveal(t.closest('.q'));return}
- if(t.closest('.tog')){const b=t.closest('.tog'),x=b.nextElementSibling,on=x.classList.toggle('on');b.textContent=on?'Скрыть':(b.dataset.l||(b.dataset.l=b.textContent));if(!on)b.textContent=b.dataset.l;return}
+ if(t.closest('.chk')){rwCheck(t.closest('.q'));return}
+ if(t.closest('.tog')){const b=t.closest('.tog'),x=b.nextElementSibling,on=x.classList.toggle('on');b.textContent=on?'Скрыть':b.dataset.l;return}
  const all=t.closest('[data-all]');if(all){document.querySelectorAll('#'+all.dataset.all+' .q').forEach(reveal);return}
  const w=t.closest('.w');if(w){showPop(w);e.stopPropagation();return}
  if(!t.closest('#pop'))hidePop()});
 document.querySelectorAll('.tog').forEach(b=>b.dataset.l=b.textContent);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop();if(e.key==='Enter'&&e.target.matches('.gap input'))reveal(e.target.closest('.q'))});
+document.addEventListener('input',e=>{if(e.target.matches('.gap input'))gapCheck(e.target.closest('.q'),false)});
+document.addEventListener('focusout',e=>{if(e.target.matches('.gap input'))gapCheck(e.target.closest('.q'),true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePop();if(e.key==='Enter'&&e.target.matches('.gap input'))gapCheck(e.target.closest('.q'),true)});
 
 // ---- word wrapping for translation
 function wrap(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[A-Za-z]/.test(n.data)&&!n.parentElement.closest('button,textarea,.w,#pop')?1:2});
