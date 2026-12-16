@@ -24,7 +24,7 @@
   </div>
  </div>
  <nav class="scroll wrap" aria-label="Разделы">
-  <a href="#vocab">1 · Словарь</a><a href="#vpractice">2 · Vocabulary practice</a><a href="#emphasis">3 · Emphasis</a><a href="#adverbs">4 · Adverbs</a><a href="#linking">5 · Linking</a><a href="#speaking">6 · Speaking</a><a href="#proposal">7 · Proposal</a>
+  <a href="#vocab">1 · Словарь</a><a href="#vpractice">2 · Vocabulary practice</a><a href="#emphasis">3 · Emphasis</a><a href="#adverbs">4 · Adverbs</a><a href="#linking">5 · Linking</a><a href="#texts">6 · Тексты</a><a href="#speaking">7 · Speaking</a><a href="#proposal">8 · Proposal</a>
  </nav>
 </header>
 
@@ -86,18 +86,31 @@
  </div>
 </section>
 
+<section id="texts">
+ <div class="wrap">
+  <h2>Тексты Units 5–6</h2>
+  <p class="lead">По этим текстам преподаватель составит карточки для спикинга. Кнопка «Построчный перевод» показывает русский перевод под каждой строкой, а нажатие на отдельное слово — его перевод. После каждого текста идёт тест.</p>
+  <p class="note-src">Тексты — близкий пересказ учебных текстов с теми же фактами и целевой лексикой (оригиналы — в учебнике на указанных страницах).</p>
+  <div class="bar"><button class="pri" id="ru-all" aria-pressed="false">Включить перевод во всех текстах</button></div>
+  <div id="texts-body"></div>
+ </div>
+</section>
+
 <section id="speaking" class="alt">
  <div class="wrap">
-  <h2>Speaking · Cambridge format</h2>
-  <p class="lead">Темы: teamwork, feedback, conflict resolution, progress & change (AI), стоит ли нанимать студентов. Формат как на C1 Advanced.</p>
+  <h2>Speaking · Collaborative task</h2>
+  <p class="lead">Спикинг будет в формате collaborative task (Part 3 экзамена C1 Advanced): обсуждение с партнёром по карточке, а затем решение. Темы: teamwork, feedback, conflict resolution, progress & change (ИИ), стоит ли нанимать студентов, а также тексты юнитов.</p>
   <div class="steps tr" id="sp-format"></div>
+  <h3>Как проходить collaborative task</h3>
+  <div class="theory" id="ct-tips"></div>
   <h3>Useful language</h3>
   <div class="pgrid tr" id="sp-phr"></div>
-  <h3>Questions with model answers</h3>
-  <p class="lead">Сначала ответь вслух сама, потом открой пример. Жёлтым – слова из юнитов.</p>
+  <h3>Карточки для тренировки</h3>
+  <p class="lead">Поставь таймер на 2 минуты и обсуди подсказки (вслух, с партнёром или сама за двоих), затем 1 минута на решение. После этого открой пример диалога. Жёлтым выделена лексика юнитов.</p>
+  <div id="ct-cards"></div>
+  <h3>Follow-up questions (обсуждение после карточки)</h3>
+  <p class="lead">Такие вопросы могут задать после основной задачи. Сначала ответь сама, потом открой пример.</p>
   <div id="sp-topics"></div>
-  <h3>Part 3 practice task</h3>
-  <div class="theory tr" id="sp-p3"></div>
   <div class="blockhead"><h3>Test: speaking phrases</h3><button data-all="ex-sp">Показать все ответы</button></div>
   <div class="ex" id="ex-sp"></div>
  </div>
