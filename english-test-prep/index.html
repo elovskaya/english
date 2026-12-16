@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Units 5–6: подготовка к контрольной</title>
+<meta name="description" content="Интерактивная страница для подготовки к контрольной по Business Result Advanced, юниты 5–6: скрываемый словарь с переводом и примерами, теория по эмфатическим конструкциям и наречиям с тестами, фразы для Cambridge-спикинга и образец proposal. Нажатие на английское слово показывает перевод. Похоже на учебный тренажёр или рабочую тетрадь.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap hero">
+  <div>
+   <h1>Units 5–6: подготовка к контрольной</h1>
+   <p>Business Result Advanced · Teamwork & Progress. Словарь, грамматика (emphasis, adverbs), Cambridge-спикинг и proposal. Нажми на любое английское слово в примерах и теории – появится перевод.</p>
+  </div>
+  <div class="board" aria-live="polite">
+   <span>Твой счёт по тестам</span>
+   <b id="score">0 / 0</b><small style="margin-top:-6px">верно с первой попытки / отвечено</small>
+   <div class="row"><span>Отвечено (первая попытка)</span><span id="done">0</span></div>
+   <div class="row"><span>Всего тестовых вопросов</span><span id="total">–</span></div>
+  </div>
+ </div>
+ <nav class="scroll wrap" aria-label="Разделы">
+  <a href="#vocab">1 · Словарь</a><a href="#vpractice">2 · Vocabulary practice</a><a href="#emphasis">3 · Emphasis</a><a href="#adverbs">4 · Adverbs</a><a href="#linking">5 · Linking</a><a href="#texts">6 · Тексты</a><a href="#speaking">7 · Speaking</a><a href="#proposal">8 · Proposal</a>
+ </nav>
+</header>
+
+<section id="vocab">
+ <div class="wrap">
+  <h2>Словарь Units 5–6</h2>
+  <p class="lead">Слово, перевод и пример. Жёлтым выделено целевое выражение: нажми на него, чтобы увидеть перевод всей фразы, или на любое другое слово примера.</p>
+  <div class="bar">
+   <button class="pri" id="vtog" aria-expanded="true">Скрыть словарь</button>
+   <input id="vsearch" type="search" placeholder="Поиск по слову или переводу" aria-label="Поиск по словарю">
+   <span id="vcount" style="color:var(--mute)"></span>
+  </div>
+  <div id="vbody"></div>
+ </div>
+</section>
+
+<section id="vpractice" class="alt">
+ <div class="wrap">
+  <h2>Vocabulary practice</h2>
+  <p class="lead">Угадай слово по первой букве, вставь предлог и выбери коллокацию. Ответ проверяется сразу: зелёный — верно, красный — неверно (можно пробовать ещё). Правильный вариант с объяснением откроется по кнопке «Показать ответ».</p>
+  <div class="blockhead"><h3>A. Complete the missing words (first letter given)</h3><button data-all="vx1">Показать все ответы</button></div>
+  <div class="ex" id="vx1"></div>
+  <div class="blockhead"><h3>B. Prepositions and particles</h3><button data-all="vx2">Показать все ответы</button></div>
+  <div class="ex" id="vx2"></div>
+  <div class="blockhead"><h3>C. Collocations: test</h3><button data-all="vx3">Показать все ответы</button></div>
+  <div class="ex" id="vx3"></div>
+ </div>
+</section>
+
+<section id="emphasis">
+ <div class="wrap">
+  <h2>Grammar 1 · Adding emphasis</h2>
+  <p class="lead">Unit 5, p. 42 и Grammar reference p. 128. Сначала теория, потом тест и задания «перепиши» (их тоже можно проверить кнопкой).</p>
+  <div class="theory tr" id="th-emph"></div>
+  <div class="blockhead"><h3>Test: emphasis</h3><button data-all="ex-emph">Показать все ответы</button></div>
+  <div class="ex" id="ex-emph"></div>
+  <div class="blockhead"><h3>Rewrite with the word in brackets (как на контрольной)</h3><button data-all="rw-emph">Показать все ответы</button></div>
+  <div class="ex" id="rw-emph"></div>
+ </div>
+</section>
+
+<section id="adverbs" class="alt">
+ <div class="wrap">
+  <h2>Grammar 2 · Adverbs to qualify attitudes</h2>
+  <p class="lead">Unit 6, p. 50 и Grammar reference p. 129.</p>
+  <div class="theory tr" id="th-adv"></div>
+  <div class="blockhead"><h3>Test: adverbs</h3><button data-all="ex-adv">Показать все ответы</button></div>
+  <div class="ex" id="ex-adv"></div>
+ </div>
+</section>
+
+<section id="linking">
+ <div class="wrap">
+  <h2>Linking devices</h2>
+  <p class="lead">Связки пригодятся и в proposal, и в спикинге.</p>
+  <div class="theory tr" id="th-link"></div>
+  <div class="blockhead"><h3>Test: linking</h3><button data-all="ex-link">Показать все ответы</button></div>
+  <div class="ex" id="ex-link"></div>
+ </div>
+</section>
+
+<section id="texts">
+ <div class="wrap">
+  <h2>Тексты Units 5–6</h2>
+  <p class="lead">По этим текстам преподаватель составит карточки для спикинга. Кнопка «Построчный перевод» показывает русский перевод под каждой строкой, а нажатие на отдельное слово — его перевод. После каждого текста идёт тест.</p>
+  <p class="note-src">Тексты — близкий пересказ учебных текстов с теми же фактами и целевой лексикой (оригиналы — в учебнике на указанных страницах).</p>
+  <div class="bar"><button class="pri" id="ru-all" aria-pressed="false">Включить перевод во всех текстах</button></div>
+  <div id="texts-body"></div>
+ </div>
+</section>
+
+<section id="speaking" class="alt">
+ <div class="wrap">
+  <h2>Speaking · Collaborative task</h2>
+  <p class="lead">Спикинг будет в формате collaborative task (Part 3 экзамена C1 Advanced): обсуждение с партнёром по карточке, а затем решение. Темы: teamwork, feedback, conflict resolution, progress & change (ИИ), стоит ли нанимать студентов, а также тексты юнитов.</p>
+  <div class="steps tr" id="sp-format"></div>
+  <h3>Как проходить collaborative task</h3>
+  <div class="theory" id="ct-tips"></div>
+  <h3>Useful language</h3>
+  <div class="pgrid tr" id="sp-phr"></div>
+  <h3>Карточки для тренировки</h3>
+  <p class="lead">Поставь таймер на 2 минуты и обсуди подсказки (вслух, с партнёром или сама за двоих), затем 1 минута на решение. После этого открой пример диалога. Жёлтым выделена лексика юнитов.</p>
+  <div id="ct-cards"></div>
+  <h3>Follow-up questions (обсуждение после карточки)</h3>
+  <p class="lead">Такие вопросы могут задать после основной задачи. Сначала ответь сама, потом открой пример.</p>
+  <div id="sp-topics"></div>
+  <div class="blockhead"><h3>Test: speaking phrases</h3><button data-all="ex-sp">Показать все ответы</button></div>
+  <div class="ex" id="ex-sp"></div>
+ </div>
+</section>
+
+<section id="proposal">
+ <div class="wrap">
+  <h2>Writing · Proposal</h2>
+  <p class="lead">Сначала как писать, потом задание и образец ответа с выделенными фразами.</p>
+  <div class="two">
+   <div class="theory tr" id="pr-th"></div>
+   <div>
+    <h3 style="margin-top:0">Phrase bank</h3>
+    <div class="pgrid tr" id="pr-ph" style="grid-template-columns:1fr"></div>
+   </div>
+  </div>
+  <h3>Task</h3>
+  <div class="task tr" id="pr-task"></div>
+  <h3>Model answer</h3>
+  <div class="two">
+   <div class="model tr" id="pr-model"></div>
+   <div class="theory tr"><h3>Why this answer works</h3><ol class="why" id="pr-notes"></ol><p class="wc" id="pr-wc"></p></div>
+  </div>
+  <div class="blockhead"><h3>Test: proposal</h3><button data-all="ex-pr">Показать все ответы</button></div>
+  <div class="ex" id="ex-pr"></div>
+  <p class="lead" style="margin-top:30px">Удачи на контрольной! Пройди тесты ещё раз перед сном: счёт вверху страницы обнуляется при перезагрузке.</p>
+ </div>
+</section>
+
+<div id="pop" role="dialog" aria-live="polite"></div>
+
+<script src="js/content.js"></script>
+<script src="js/glossary.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
